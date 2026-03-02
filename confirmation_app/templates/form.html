@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirmation Letter Generator</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 500px;
+            overflow-y: auto;
+            max-height: 95vh;
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 15px;
+            width: 220px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #2a5298;
+            outline: none;
+            box-shadow: 0 0 5px rgba(42,82,152,0.5);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2a5298;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+        <h2>Confirmation Letter Form</h2>
+
+        <form action="/generate" method="post">
+
+            <label>Date</label>
+            <input type="date" name="date" required>
+
+            <!-- ✅ NEW TITLE DROPDOWN -->
+            <label>Title</label>
+            <select name="title" required>
+                <option value="">Select Title</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Ms.">Ms.</option>
+                <option value="Mrs.">Mrs.</option>
+            </select>
+
+            <label>Employee Name</label>
+            <input type="text" name="employee_name" required>
+
+            <label>Current Designation</label>
+            <input type="text" name="designation" required>
+
+            <label>Department</label>
+            <input type="text" name="department" required>
+
+            <label>Appointment Letter Date</label>
+            <input type="date" name="appointment_date" required>
+
+            <label>Probation Completed Date</label>
+            <input type="date" name="probation_effective" required>
+
+            <label>Confirmed Designation</label>
+            <input type="text" name="confirmed_designation" required>
+
+            <label>Confirmation Effective Date</label>
+            <input type="date" name="confirmation_effective" required>
+
+            <label>Signatory Name</label>
+            <input type="text" name="signatory_name" required>
+
+            <label>Signatory Designation</label>
+            <input type="text" name="signatory_designation" required>
+
+            <button type="submit">Generate PDF</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
